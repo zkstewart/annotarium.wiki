@@ -3,7 +3,7 @@
 * [Using annotarium](Using-annotarium)
     * [gff3](gff3)
 	    * [stats](gff3#gff3-stats)
-	    * [to](gff3-to#gff3-to)
+	    * [to](gff3#gff3-to)
 	        * [tsv](gff3#gff3-to-tsv)
 			* [gff3](gff3#gff3-to-gff3)
     * [fasta](fasta)
