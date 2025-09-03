@@ -1,5 +1,5 @@
 # gff3
-The `gff3` mode breaks down into `2` submodes at this time.
+The `gff3` mode breaks down into `5` submodes at this time.
 
 ```
 usage: annotarium.py gff3 [-h] [-v] {stats,to} ...
@@ -27,6 +27,100 @@ options:
   -i GFF3FILE        Location of GFF3 file
   -o OUTPUTFILENAME  Location to write statistics output
 ```
+
+## gff3 merge
+
+The `gff3 merge` mode will incorporate features from one GFF3 file into another. It can handle overlaps by 1) incorporating it as a new feature, 2) incorporating it as a child of an existing feature, or 3) rejecting it.
+
+```
+usage: annotarium.py gff3 merge [-h] [-v] -i GFF3FILE -2 GFF3FILE2 -o OUTPUTFILENAME
+                                [--outputDetails OUTPUTDETAILSNAME] [--isoformPercent ISOFORMPERCENT]
+                                [--duplicatePercent DUPLICATEPERCENT]
+
+options:
+  -h, --help            show this help message and exit
+  -v, --version         show program's version number and exit
+  -i GFF3FILE           Location of first GFF3 file
+  -2 GFF3FILE2          Location of second GFF3 file to merge into the first file
+  -o OUTPUTFILENAME     Location to write merged GFF3 output
+  --outputDetails OUTPUTDETAILSNAME
+                        Optional location to write merging details
+  --isoformPercent ISOFORMPERCENT
+                        Specify the percentage overlap of two models before they are clustered as isoforms; default ==
+                        0.3, equivalent to 30 percent.
+  --duplicatePercent DUPLICATEPERCENT
+                        Specify the percentage overlap of two models before they are considered as duplicates and
+                        hence rejected or replaced; default == 0.6; equivalent to 60 percent.
+```
+
+`-i` and `-o` are used to indicate the file input and output values.
+
+`-2` is to indicate the second GFF3 file. Features in this file will be merged *into* the first file provided through `-i`.
+
+`--outputDetails` will optionally produce an additional output file listing the new features and isoforms that were merged into the first file.
+
+`--isoformPercent` and `--duplicatePercent` work together to determine how overlapping features will be handled. The following sequence of actions is taken:
+- Genes which overlap `> duplicatePercent` will be rejected.
+- Genes which overlap `> isoformPercent` will be added as a child of an existing feature.
+- Genes which overlap less than either of these two cut-offs will be added as a new feature.
+
+## gff3 filter
+
+The `gff3 filter` mode allows you to filter or subset a file to only those in **selected** regions and/or which have specific GFF3 column or attribute values. Alternatively, you may instead reject any features which meet those criteria.
+
+```
+usage: annotarium.py gff3 filter [-h] [-v] -i GFF3FILE -r {retrieve,remove} -o OUTPUTFILENAME
+                                 [--regions REGIONS [REGIONS ...]] [--list LISTFILE] [--values VALUES [VALUES ...]]
+
+options:
+  -h, --help            show this help message and exit
+  -v, --version         show program's version number and exit
+  -i GFF3FILE           Location of GFF3 file
+  -r {retrieve,remove}  Specify whether selected regions are retrieved or removed
+  -o OUTPUTFILENAME     Location to write filtered GFF3 output
+  --regions REGIONS [REGIONS ...]
+                        Optionally, specify one or more regions to select with contig:start-end format (e.g.,
+                        'chr1:1000000-2000000') or just with the contig alone
+  --list LISTFILE       Optional location of a text file to parse for listed values
+  --values VALUES [VALUES ...]
+                        Optionally, specify one or more values to select
+```
+
+`-i` and `-o` are used to indicate the file input and output values.
+
+`-r` controls whether any features which meet the **selection** criteria are `retrieve`d or `remove`d from the output file.
+
+`--regions` allows you to specify one or more genomic regions in `chr:start-end` format or just as `chr`. Any features in these region(s) will be **selected**.
+
+`--values` allows you to specify one or more GFF3 column or attribute values to **select** features by. The `--list` option allows you to list these values in a simple text file with one value per line. The values given to `--values` and/or `--list` are mixed in with each other.
+
+## gff3 annotate
+
+The `gff3 annotate` mode allows you to annotate additional attributes into a GFF3 file. The values to annotate are expected to come from a .tsv file which has a header row, and for which the leftmost column are sequence identifiers associated with features in the GFF3 file.
+
+```
+usage: annotarium.py gff3 annotate [-h] [-v] -i GFF3FILE -t TABLEFILE -c COLUMNATTRIBUTEDELIMITER
+                                   [COLUMNATTRIBUTEDELIMITER ...] -o OUTPUTFILENAME
+
+options:
+  -h, --help            show this help message and exit
+  -v, --version         show program's version number and exit
+  -i GFF3FILE           Location of GFF3 file
+  -t TABLEFILE          Location of table file
+  -c COLUMNATTRIBUTEDELIMITER [COLUMNATTRIBUTEDELIMITER ...]
+                        Specify one or more 'tableColumn:attributeKey:delimiter' trios, where the -t column will be
+                        mapped as a GFF3 attribute with 'attributeKey=value' format. The delimiter will determine
+                        whether multiple values exist in the table column and to only return the first, or if you
+                        leave it blank like 'gene_name:Name:' then no splitting will occur and the entire tableColumn
+                        value will be used as-is.
+  -o OUTPUTFILENAME     Location to write modified GFF3 output
+```
+
+`-i` and `-o` are used to indicate the file input and output values.
+
+`-t` is used to specify the .tsv file that contains information to annotate in the GFF3.
+
+`-c` allows you to specify one or more values in `tsv_header_label:attributeKey:delimiter_string` format. The `tsv_header_label` must correspond to a header column value. The `attributeKey` can be any value and will appear in the GFF3 with `attributeKey=value` layout. The `delimiter_string` value can be empty to indicate that the entire table cell is the value, or if you just want the first listed value you can split by the `delimiter_string`.
 
 ## gff3 to
 
