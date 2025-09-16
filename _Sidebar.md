@@ -12,3 +12,4 @@
 			* [gff3](gff3#gff3-to-gff3)
     * [fasta](fasta)
 	    * [stats](fasta#fasta-stats)
+	    * [explode](fasta#fasta-explode)

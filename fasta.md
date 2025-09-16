@@ -1,5 +1,5 @@
 # fasta
-The `fasta` mode breaks down into `1` submode at this time.
+The `fasta` mode breaks down into `2` submodes at this time.
 
 ```
 usage: annotarium.py fasta [-h] [-v] {stats} ...
@@ -67,3 +67,18 @@ The .tsv output file will contain more comprehensive values shown for each seque
 ```
 
 The `#Total` row shows summed values for each of the three columns. The remaining values are summary statistics as indicated in the command-line output.
+
+## fasta explode
+
+The `fasta explode` mode breaks a FASTA file containing multiple sequences apart into individual files per sequence. Files are named as `${SEQUENCEID}.fasta` and written to the `-o` location.
+
+```
+usage: annotarium.py fasta explode [-h] [-v] -i FASTAFILE [-o OUTPUTDIRECTORY]
+
+options:
+  -h, --help          show this help message and exit
+  -v, --version       show program's version number and exit
+  -i FASTAFILE        Location of FASTA file
+  -o OUTPUTDIRECTORY  Directory to write contig files to
+```
+
