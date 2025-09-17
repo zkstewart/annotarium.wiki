@@ -16,7 +16,7 @@ options:
 
 ## gff3 stats
 
-The `gff3 stats` is not yet implemented.
+The `gff3 stats` mode is not yet implemented.
 
 ```
 usage: annotarium.py gff3 stats [-h] [-v] -i GFF3FILE -o OUTPUTFILENAME
