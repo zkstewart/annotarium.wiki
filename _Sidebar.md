@@ -3,7 +3,7 @@
 * [Using annotarium](Using-annotarium)
     * [blast](blast)
 	    * [to](blast#blast-to)
-	        * [blast](blast#blast-to-homologs)
+	        * [homologs](blast#blast-to-homologs)
     * [domains](domains)
 	    * [File format primer](domains#file-format-primer)
 	    * [resolve](domains#domains-resolve)

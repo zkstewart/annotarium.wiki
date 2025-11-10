@@ -17,7 +17,7 @@ positional arguments:
 
 ## gff3 stats
 
-The `gff3 stats` mode is not yet implemented.
+The `gff3 stats` mode provides a very simple overview of a GFF3 annotation.
 
 ```
 usage: annotarium.py gff3 stats [-h] [-v] -i GFF3FILE -o OUTPUTFILENAME
@@ -28,6 +28,28 @@ options:
   -i GFF3FILE        Location of GFF3 file
   -o OUTPUTFILENAME  Location to write statistics output
 ```
+
+`-i` should receive a GFF3 file to assess.
+
+`-o` produces an output TSV file with details as exampled below.
+
+```
+## GFF3 statistics ##
+# Num contigs with annotations = 269
+# Parent features
+## Num 'gene' = 23768
+# Child features
+## Num 'CDS' = 253776
+## Num 'exon' = 274636
+## Num 'five_prime_UTR' = 39617
+## Num 'mRNA' = 42462
+## Num 'three_prime_UTR' = 38528
+```
+
+In short:
+- The number of contigs with annotated features is indicated
+- The number and type of parent-level features is indicated
+- The number and type of child-level features in indicated
 
 ## gff3 merge
 
