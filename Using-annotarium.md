@@ -18,7 +18,10 @@ Other ***named arguments***, like GFF3 or FASTA input (`-i`) and result output (
 # Details on each mode
 See the following pages for details on each annotarium mode in order to run and interpret their outputs.
 
+- [blast](https://github.com/zkstewart/annotarium/wiki/blast)
+- [domains](https://github.com/zkstewart/annotarium/wiki/blast)
 - [fasta](https://github.com/zkstewart/annotarium/wiki/fasta)
 - [gff3](https://github.com/zkstewart/annotarium/wiki/gff3)
 - [irf](https://github.com/zkstewart/annotarium/wiki/irf)
+- [homologs](https://github.com/zkstewart/annotarium/wiki/homologs)
 - [rnammer](https://github.com/zkstewart/annotarium/wiki/rnammer)

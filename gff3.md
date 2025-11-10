@@ -1,17 +1,18 @@
 # gff3
-The `gff3` mode breaks down into `5` submodes at this time.
+The `gff3` mode breaks down into `7` submodes at this time.
 
 ```
-usage: annotarium.py gff3 [-h] [-v] {stats,to} ...
+usage: annotarium.py gff3 [-h] [-v] {stats,merge,pcr,relabel,filter,annotate,to} ...
 
 positional arguments:
-  {stats,to}
-    stats        Report GFF3 statistics
-    to           GFF3 conversion
-
-options:
-  -h, --help     show this help message and exit
-  -v, --version  show program's version number and exit
+  {stats,merge,pcr,relabel,filter,annotate,to}
+    stats               Report GFF3 statistics
+    merge               Merge GFF3 files
+    pcr                 Extract gene model fragments for e.g., PCR primer design
+    relabel             Relabel parts of a GFF3 file
+    filter              Filter GFF3 file
+    annotate            Annotate attributes into a GFF3 file
+    to                  GFF3 conversion
 ```
 
 ## gff3 stats
@@ -63,6 +64,45 @@ options:
 - Genes which overlap `> duplicatePercent` will be rejected.
 - Genes which overlap `> isoformPercent` will be added as a child of an existing feature.
 - Genes which overlap less than either of these two cut-offs will be added as a new feature.
+
+## gff3 pcr
+The `gff3 pcr` mode allows you to extract a gene model's genomic sequence, +/- a buffer window surrounding it, in a FASTA format which allows for PCR primer development.
+
+```
+usage: annotarium.py gff3 pcr [-h] [-v] -i GFF3FILE -f FASTAFILE -m MODELIDENTIFIER -o OUTPUTFILENAME [--buffer BUFFER]
+
+options:
+  -h, --help          show this help message and exit
+  -v, --version       show program's version number and exit
+  -i GFF3FILE         Location of GFF3 file
+  -f FASTAFILE        Location of FASTA (e.g., genome) file
+  -m MODELIDENTIFIER  Identifier for GFF3 feature to model
+  -o OUTPUTFILENAME   Location to write model output
+  --buffer BUFFER     Optionally obtain the provided length of surrounding sequence
+```
+
+`-i` and `-o` are used to indicate the input GFF3 file and output FASTA file values.
+
+`-m` is used to indicate a gene model by its identifier. Providing a gene model will result in the longest mRNA model being used.
+
+`--buffer` is used to indicate the length of sequence to the left and right of a gene model that will be obtained.
+
+## gff3 relabel
+The `gff3 relabel` mode allows you to update one or more gene feature identifiers. It applies a very simple method of finding any `oldid` values and replacing them with `newid` akin to a more complex bash `sed` operation.
+
+```
+usage: annotarium.py gff3 relabel [-h] [-v] -i GFF3FILE -l LISTFILE -o OUTPUTFILENAME
+
+options:
+  -h, --help         show this help message and exit
+  -v, --version      show program's version number and exit
+  -i GFF3FILE        Location of GFF3 file
+  -l LISTFILE        Location of 2-column headerless list with oldid:newid values for substitution
+  -o OUTPUTFILENAME  Location to write modified GFF3
+```
+`-i` and `-o` are used to indicate the input GFF3 file and renamed output GFF3 file values.
+
+`-l` is used to indicate the headerless, two-column and tab-separated file with `oldid	newid` value pairs.
 
 ## gff3 filter
 
@@ -125,6 +165,16 @@ options:
 ## gff3 to
 
 The `gff3 to` mode has no immediate functions. It syntactically bridges the `gff3` mode to one of several output file types that you can convert a GFF3 in***to***.
+
+```
+usage: annotarium.py gff3 to [-h] [-v] {fasta,tsv,gff3} ...
+
+positional arguments:
+  {fasta,tsv,gff3}
+    fasta           GFF3 to FASTA conversion
+    tsv             GFF3 to TSV conversion
+    gff3            GFF3 to GFF3 reformatting
+```
 
 ### gff3 to fasta
 
