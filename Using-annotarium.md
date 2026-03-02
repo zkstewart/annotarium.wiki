@@ -19,6 +19,7 @@ Other ***named arguments***, like GFF3 or FASTA input (`-i`) and result output (
 See the following pages for details on each annotarium mode in order to run and interpret their outputs.
 
 - [blast](https://github.com/zkstewart/annotarium/wiki/blast)
+- [cluster](https://github.com/zkstewart/annotarium/wiki/cluster)
 - [domains](https://github.com/zkstewart/annotarium/wiki/blast)
 - [fasta](https://github.com/zkstewart/annotarium/wiki/fasta)
 - [gff3](https://github.com/zkstewart/annotarium/wiki/gff3)
